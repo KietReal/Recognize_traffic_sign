@@ -1,4 +1,4 @@
-from DatasetTrafficSign import Traffic_sign_dataset
+from BASE.CV.Recognize_traffic_sign.utils.DatasetTrafficSign import Traffic_sign_dataset
 import torch
 from torch.optim.sgd import SGD
 from torch.optim.lr_scheduler import ReduceLROnPlateau
@@ -6,15 +6,14 @@ from torchvision.transforms import ToPILImage, ToTensor, Compose, Normalize, Res
 from sklearn.decomposition import PCA
 from sklearn.neighbors import KNeighborsClassifier
 from torch.utils.data import DataLoader
-from SiameseNetwork_scratch import Siamese
-from ContrastiveLoss import ContrastiveLoss
+from BASE.CV.Recognize_traffic_sign.models.SiameseNetwork_scratch import Siamese
+from BASE.CV.Recognize_traffic_sign.utils.ContrastiveLoss import ContrastiveLoss
 from tqdm import tqdm
 from torch.utils.tensorboard import SummaryWriter
-import cv2
 import matplotlib.pyplot as plt
 import torch.nn as nn
-from Data4Knn import DataForKnn
-from sklearn.metrics import confusion_matrix, classification_report
+from BASE.CV.Recognize_traffic_sign.utils.Data4Knn import DataForKnn
+from sklearn.metrics import classification_report
 import numpy as np
 import seaborn as sns
 import matplotlib.patches as mpatches
